@@ -1,6 +1,7 @@
 let score = 0;
 let totalQ = 0;
 let streak = 0;
+let attemptCounter;
 let correctInterval;
 let highernote;
 let lowernote;
@@ -37,7 +38,6 @@ intervalButtons.forEach(function(button) {
             score = score + 1;
             streak = streak + 1;
             totalQ = totalQ + 1;
-            console.log("Correct!");
             higherNoteGroup.classList.add("pop-correct");
             lowerNoteGroup.classList.add("pop-correct");
             setTimeout(function() {
@@ -48,16 +48,18 @@ intervalButtons.forEach(function(button) {
         }
         else {
             flash("flash-wrong");
-            streak = 0;
-            totalQ = totalQ + 1;
-            console.log("Wrong - the correct answer was " + correctInterval);
-            higherNoteGroup.classList.add("pop-wrong");
-            lowerNoteGroup.classList.add("pop-wrong");
-            setTimeout(function() {
-                higherNoteGroup.classList.remove("pop-wrong");
-                lowerNoteGroup.classList.remove("pop-wrong");
-                newQuestion();
-            }, 300);
+            attemptCounter += 1;
+            if (attemptCounter ===3) {
+                streak = 0;
+                totalQ += 1;
+                higherNoteGroup.classList.add("pop-wrong");
+                lowerNoteGroup.classList.add("pop-wrong");
+                setTimeout(function() {
+                    higherNoteGroup.classList.remove("pop-wrong");
+                    lowerNoteGroup.classList.remove("pop-wrong");
+                    newQuestion();
+                }, 300);
+            }
         }
         updateScoreDisplay();
     });
@@ -104,6 +106,7 @@ function drawInterval (startingStep, stepsApart) {
 }
 
 async function newQuestion(){
+    attemptCounter = 0;
     const notes = document.querySelectorAll(".note-head");
     notes.forEach(function(note) {
         note.remove();
@@ -118,7 +121,6 @@ async function newQuestion(){
     audioEngine.playNote(lowerPitch);
     await new Promise(resolve => setTimeout(resolve, 800));
     audioEngine.playNote(higherPitch);
-
 }
 
 

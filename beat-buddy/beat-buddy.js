@@ -351,10 +351,9 @@ function checkAnswer(answer){
    else {
     flash("flash-wrong");
     attemptCounter += 1;
-    streak = 0;
-    updateScoreDisplay();
     if (attemptCounter === 3) {
         totalQ += 1;
+        streak = 0;
         setTimeout(function(){
         generateNewRhythm();
         }, 300);

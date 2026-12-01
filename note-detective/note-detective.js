@@ -1,4 +1,5 @@
 let currentClef = "treble";
+let attemptCounter;
 let score = 0;
 let totalQ = 0;
 let streak = 0;
@@ -295,6 +296,7 @@ clefGlyph.setAttribute("class", "clef-glyph");
 svg.appendChild(clefGlyph);
 
 function newNote(){
+    attemptCounter = 0;
    const fromIndex = parseInt(document.getElementById("rangeFrom").value);
    const toIndex = parseInt(document.getElementById("rangeTo").value);
    const span = toIndex - fromIndex + 1;
@@ -375,9 +377,9 @@ keyButtons.forEach(function(button) {
     button.addEventListener("click", function() {
         if (button.dataset.note === correctLetter){
             flash("flash-correct");
-            score = score + 1;
-            streak = streak + 1;
-            totalQ = totalQ + 1;
+            score += 1;
+            streak += 1;
+            totalQ += 1;
             noteGroup.classList.add("pop-correct");
             setTimeout(function() {
                 noteGroup.classList.remove("pop-correct");
@@ -387,13 +389,16 @@ keyButtons.forEach(function(button) {
         else {
             drawGuide();
             flash("flash-wrong");
-            streak = 0;
-            totalQ = totalQ + 1;
-            noteGroup.classList.add("pop-wrong");
-            setTimeout(function() {
-                noteGroup.classList.remove("pop-wrong");
-                newNote();
-            }, 300);
+            attemptCounter += 1;
+            if (attemptCounter === 3) {
+                streak = 0;
+                totalQ += 1;
+                noteGroup.classList.add("pop-wrong");
+                setTimeout(function() {
+                    noteGroup.classList.remove("pop-wrong");
+                    newNote();
+                }, 300);
+            }
         }
         updateScoreDisplay();
     });
